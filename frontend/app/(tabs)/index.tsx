@@ -85,7 +85,7 @@ export default function Home() {
       const [u, t, s, streakRes] = await Promise.all([
         api<User>("/auth/me"),
         api<{ items: LogItem[]; total_calories: number; total_protein_g: number }>("/food/today"),
-        api<Sub>("/subscription/me"),
+        api<Sub>("/subscription/me").catch(() => null),
         api<StreakData>(`/food/streak?timezone=${encodeURIComponent(tz || "")}`).catch(() => null),
       ]);
       setMe(u);
@@ -161,7 +161,7 @@ export default function Home() {
         {sub && (sub.trial_active || !sub.paid_active) ? (
           <Pressable
             testID="trial-banner"
-            onPress={() => router.push("/subscribe")}
+            onPress={() => router.push("/thank-you")}
             style={styles.trialBanner}
           >
             <Ionicons
@@ -304,7 +304,7 @@ export default function Home() {
           onPress={() => {
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
             if (sub && !sub.active) {
-              router.push({ pathname: "/subscribe", params: { reason: "trial-ended" } });
+              router.push({ pathname: "/thank-you", params: { reason: "trial-ended" } });
             } else {
               router.push("/camera");
             }

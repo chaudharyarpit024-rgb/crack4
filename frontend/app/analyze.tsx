@@ -88,7 +88,7 @@ export default function Analyze() {
       const status: number | undefined = e.status ?? e.statusCode;
       if (status === 402 || msg.toLowerCase().includes("subscription") || msg.includes("402")) {
         const reason = msg.toLowerCase().includes("daily") ? "trial-limit" : "trial-ended";
-        router.replace({ pathname: "/subscribe", params: { reason } });
+        router.replace({ pathname: "/thank-you", params: { reason } });
         return;
       }
       if (status === 429 || msg.includes("429")) {

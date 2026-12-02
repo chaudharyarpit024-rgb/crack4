@@ -244,7 +244,7 @@ export default function Profile() {
 
         <Pressable
           testID="manage-subscription"
-          onPress={() => router.push("/subscribe")}
+          onPress={() => router.push("/thank-you")}
           style={styles.subRow}
         >
           <Ionicons name="star" size={18} color={colors.brand} />

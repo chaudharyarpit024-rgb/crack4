@@ -72,8 +72,8 @@ export default function RecipesScreen() {
                 } else if (isAuthError(err)) {
                     router.replace("/session-expired");
                 } else if (err?.status === 403) {
-                    // Gated feature for subscribers
-                    router.push({ pathname: "/subscribe", params: { reason: "recipes" } });
+                    // Gated feature for subscribers — route to Thank You page while paused
+                    router.push({ pathname: "/thank-you", params: { reason: "recipes" } });
                 }
             } finally {
                 setLoading(false);
